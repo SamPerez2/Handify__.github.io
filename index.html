@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HANDIFY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">🖐️</span>
+      <div>
+        <h1>HANDIFY</h1>
+        <p>Traductor de Lenguaje de Señas en Tiempo Real</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card camera-card">
+      <div class="card-head">
+        <h2>Cámara</h2>
+        <div id="status" class="status">📷 Esperando cámara…</div>
+      </div>
+
+      <div class="video-stack">
+        <!-- El video solo alimenta a MediaPipe (oculto) -->
+        <video id="input_video" autoplay playsinline muted style="display:none;"></video>
+        <!-- El canvas es lo que se muestra -->
+        <canvas id="output_canvas" width="640" height="480"></canvas>
+      </div>
+
+      <div class="actions">
+        <button id="reloadBtn" class="btn pri">🔄 Reiniciar cámara</button>
+      </div>
+    </section>
+
+    <section class="right-col">
+      <div class="card live-card">
+        <div class="card-head">
+          <h2>Traducción en vivo</h2>
+        </div>
+        <p id="translation" class="live-text">✋ Coloca tu mano frente a la cámara</p>
+        <div class="actions">
+          <button id="speakBtn" class="btn sec">🔊 Reproducir</button>
+        </div>
+      </div>
+
+      <div class="card history-card">
+        <div class="card-head">
+          <h2>Historial</h2>
+          <button id="clearBtn" class="btn ghost">🧹 Limpiar</button>
+          <button id="downloadBtn" class="btn ghost">⬇ Descargar</button>
+        </div>
+        <ul id="history" class="history"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Librerías de MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
